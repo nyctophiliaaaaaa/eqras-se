@@ -1,0 +1,2170 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  background-color: white;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #860108;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Logout Transition Effects */
+.app-container.logging-out {
+  animation: appFadeOut 0.5s ease-in forwards;
+}
+
+@keyframes appFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.app-container.logging-out .sidebar {
+  animation: sidebarSlideOut 0.4s ease-in forwards;
+}
+
+@keyframes sidebarSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+}
+
+.app-container.logging-out .main-content {
+  animation: contentFadeOut 0.4s ease-in forwards;
+}
+
+@keyframes contentFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: white;
+  overflow-x: hidden;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 307px;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+.page-content {
+  flex: 1;
+  padding: 0 32px 32px;
+  overflow-x: hidden;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Page Load Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 250px;
+  }
+
+  .content-header {
+    padding: 24px 24px 0;
+  }
+
+  .page-content {
+    padding: 0 24px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .main-content {
+    margin-left: 0;
+    min-height: auto;
+  }
+
+  .content-header {
+    padding: 16px 16px 0;
+  }
+
+  .page-content {
+    padding: 0 16px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-header {
+    padding: 12px 12px 0;
+  }
+
+  .page-content {
+    padding: 0 12px 12px;
+  }
+}
+
+/* Sidebar Styles (STATIC + FLEXIBLE) */
+.sidebar {
+  display: flex;
+  height: 100vh;
+  width: 307px;
+  flex-direction: column;
+  background-color: #800000;
+
+  /* Static position - stays fixed in viewport */
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  /* Flexible - can grow/shrink with flex */
+  flex: 0 0 auto;
+
+  /* Not scrollable itself, but content can flex */
+  overflow: hidden;
+  z-index: 100;
+  animation: slideInLeft 0.6s ease-out;
+}
+
+/* Logo Section */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 28px 40px;
+  flex-shrink: 0;
+}
+
+.logo-container {
+  height: 180px;
+  width: 180px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.app-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffb200;
+  white-space: nowrap;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* Navigation */
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  padding: 0 55px;
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.nav-button {
+  display: flex;
+  height: 40px;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  border-radius: 4px;
+  padding: 0 16px;
+  transition: all 0.2s ease;
+  background-color: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+
+  /* For router-link */
+  text-decoration: none;
+}
+
+.nav-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-button.active {
+  background-color: white;
+  color: #800000;
+}
+
+.nav-button.active:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-label {
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1;
+}
+
+/* Logout Section */
+.logout-section {
+  margin-top: auto;
+  padding: 0 72px 61px;
+  flex-shrink: 0;
+}
+
+.logout-button {
+  display: flex;
+  height: 40px;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0 16px;
+
+  background-color: #ffffff;
+  color: #800000;
+  border: none;
+  border-radius: 4px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+  background-color: rgba(255, 255, 255, 0.493);
+}
+
+.logout-icon {
+  flex-shrink: 0;
+}
+
+.logout-label {
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Content Header */
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 20px;
+  padding: 32px 32px 0;
+  animation: slideInLeft 0.5s ease-out;
+}
+
+/* Page Title in Header */
+.page-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #800000;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* User Profile Section */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  min-width: 180px;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-profile:hover {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-name {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+.user-role {
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.2;
+}
+
+.content-description {
+  color: #4b5563;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Role Selector (for testing only - remove in production) */
+.role-selector {
+  background-color: #fff3cd;
+  border: 2px solid #ffc107;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.role-selector label {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: #856404;
+  font-size: 14px;
+}
+
+.role-select {
+  padding: 8px 16px;
+  border: 2px solid #860108;
+  border-radius: 4px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #860108;
+  background-color: white;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.role-select:hover {
+  background-color: #f8f9fa;
+}
+
+.role-select:focus {
+  border-color: #ffb200;
+  box-shadow: 0 0 0 3px rgba(255, 178, 0, 0.2);
+}
+
+/* Responsive Design - Enhanced Flex Layout */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 250px;
+  }
+
+  .logo-section {
+    padding: 40px 20px 30px;
+  }
+
+  .navigation {
+    padding: 0 30px;
+    gap: 16px;
+  }
+
+  .logout-section {
+    padding: 0 40px 40px;
+  }
+
+  .app-title {
+    font-size: 24px;
+  }
+
+  .nav-label,
+  .logout-label {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .logo-section {
+    padding: 16px;
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .logo-container {
+    width: clamp(60px, 12vw, 80px);
+    height: clamp(60px, 12vw, 80px);
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0 12px 12px;
+    gap: 8px;
+  }
+
+  .nav-button {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 120px;
+    height: 36px;
+  }
+
+  .nav-label {
+    font-size: clamp(12px, 2.5vw, 14px);
+  }
+
+  .logout-section {
+    padding: 0 12px 12px;
+    margin-top: 0;
+  }
+
+  .logout-button {
+    height: 36px;
+  }
+
+  .logout-label {
+    font-size: clamp(12px, 2.5vw, 14px);
+  }
+
+  .content-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .page-title {
+    font-size: 24px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .user-profile {
+    width: auto;
+    min-width: 180px;
+    justify-content: flex-start;
+  }
+
+  .role-selector {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 20px;
+  }
+
+  .user-profile {
+    padding: 6px 12px;
+  }
+
+  .user-name {
+    font-size: 12px;
+  }
+
+  .user-role {
+    font-size: 10px;
+  }
+
+  .nav-button {
+    flex: 1 1 100%;
+  }
+}
+
+/* ============================================ */
+/* Settings Page Styles */
+/* ============================================ */
+
+.settings-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Settings Header */
+.settings-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.profile-picture-section {
+  flex-shrink: 0;
+}
+
+.profile-picture-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.profile-picture {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.camera-button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #860108;
+  border: 3px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.camera-button:hover {
+  background-color: #a00109;
+  transform: scale(1.05);
+}
+
+.camera-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profile-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-name {
+  font-family: "Poppins", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.profile-role {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* Settings Grid */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.settings-card {
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+}
+
+.settings-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.settings-card-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background-color: white;
+  color: #860108;
+  border: 2px solid #860108;
+  border-radius: 6px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.edit-btn:hover {
+  background-color: #860108;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(134, 1, 8, 0.2);
+}
+
+.edit-btn:active {
+  transform: translateY(0);
+}
+
+.edit-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.save-btn:hover {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+
+.save-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+}
+
+/* Form Styles */
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.form-input {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: white;
+  color: #1f2937;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #860108;
+  box-shadow: 0 0 0 3px rgba(134, 1, 8, 0.1);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* Password Section */
+.password-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.password-section-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 12px 0;
+}
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper .form-input {
+  padding-right: 40px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #860108;
+}
+
+.eye-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.update-password-btn {
+  margin-top: 12px;
+  padding: 10px 20px;
+  background-color: #860108;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.update-password-btn:hover {
+  background-color: #a00109;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(134, 1, 8, 0.3);
+}
+
+.update-password-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive adjustments for settings */
+@media (max-width: 992px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-header {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .profile-name {
+    font-size: 22px;
+  }
+
+  .profile-role {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .settings-header {
+    padding: 16px;
+  }
+
+  .profile-picture-wrapper {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile-picture {
+    width: 80px;
+    height: 80px;
+  }
+
+  .camera-button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .camera-button svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .profile-name {
+    font-size: 20px;
+  }
+
+  .settings-card {
+    padding: 16px;
+  }
+
+  .settings-card-title {
+    font-size: 16px;
+  }
+}
+
+/* Success Toast Notification */
+.success-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #22c55e;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 10000;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+}
+
+.success-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.success-toast svg {
+  flex-shrink: 0;
+}
+
+/* ============================================ */
+/* QR Scanner Styles */
+/* ============================================ */
+
+.qr-scanner-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.qr-scanner-card {
+  background-color: #f3f4f6;
+  border: 3px solid #860108;
+  border-radius: 12px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.qr-scanner-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #860108;
+  margin: 0;
+  text-align: center;
+}
+
+.qr-scanner-subtitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #4b5563;
+  margin: 0;
+  text-align: center;
+}
+
+.scanner-frame {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1;
+  background-color: #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#qrVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scanner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scanner-corners {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 60px;
+}
+
+.corner {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 3px solid #860108;
+}
+
+.corner-tl {
+  top: 60px;
+  left: 60px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-tr {
+  top: 60px;
+  right: 60px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner-bl {
+  bottom: 60px;
+  left: 60px;
+  border-right: none;
+  border-top: none;
+}
+
+.corner-br {
+  bottom: 60px;
+  right: 60px;
+  border-left: none;
+  border-top: none;
+}
+
+.scanner-instruction {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.start-scan-btn {
+  width: 100%;
+  max-width: 300px;
+  padding: 16px 32px;
+  background-color: #860108;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(134, 1, 8, 0.3);
+}
+
+.start-scan-btn:hover {
+  background-color: #a00109;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(134, 1, 8, 0.4);
+}
+
+.start-scan-btn:active {
+  transform: translateY(0);
+}
+
+.start-scan-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Scan Modals */
+.scan-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 24px 0;
+}
+
+.modal-success .modal-title {
+  color: #22c55e;
+}
+
+.modal-invalid .modal-title {
+  color: #ef4444;
+}
+
+.modal-already .modal-title {
+  color: #f59e0b;
+}
+
+.modal-connection .modal-title {
+  color: #6b7280;
+}
+
+.student-avatar {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #e5e7eb;
+}
+
+.student-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scan-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.detail-label {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.detail-value {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.status-late {
+  color: #f59e0b !important;
+  font-weight: 700 !important;
+}
+
+.status-ontime {
+  color: #22c55e !important;
+  font-weight: 700 !important;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-confirm {
+  background-color: #860108;
+  color: white;
+}
+
+.btn-confirm:hover {
+  background-color: #a00109;
+  transform: translateY(-1px);
+}
+
+.btn-cancel {
+  background-color: white;
+  color: #860108;
+  border: 2px solid #860108;
+}
+
+.btn-cancel:hover {
+  background-color: #f9fafb;
+}
+
+/* Responsive QR Scanner */
+@media (max-width: 768px) {
+  .qr-scanner-card {
+    padding: 24px 20px;
+  }
+
+  .qr-scanner-title {
+    font-size: 24px;
+  }
+
+  .scanner-corners {
+    padding: 40px;
+  }
+
+  .corner {
+    width: 40px;
+    height: 40px;
+  }
+
+  .corner-tl {
+    top: 40px;
+    left: 40px;
+  }
+
+  .corner-tr {
+    top: 40px;
+    right: 40px;
+  }
+
+  .corner-bl {
+    bottom: 40px;
+    left: 40px;
+  }
+
+  .corner-br {
+    bottom: 40px;
+    right: 40px;
+  }
+
+  .modal-content {
+    padding: 24px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+  }
+}
+
+/* ============================================ */
+/* FLEXBOX UTILITY CLASSES */
+/* ============================================ */
+
+/* Flex container */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+/* Flex items */
+.flex-1 {
+  flex: 1 1 0%;
+}
+
+.flex-auto {
+  flex: 1 1 auto;
+}
+
+.flex-none {
+  flex: none;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+/* Alignment */
+.items-start {
+  align-items: flex-start;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.items-stretch {
+  align-items: stretch;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-around {
+  justify-content: space-around;
+}
+
+/* Gap utilities */
+.gap-4 {
+  gap: 4px;
+}
+
+.gap-8 {
+  gap: 8px;
+}
+
+.gap-12 {
+  gap: 12px;
+}
+
+.gap-16 {
+  gap: 16px;
+}
+
+.gap-20 {
+  gap: 20px;
+}
+
+.gap-24 {
+  gap: 24px;
+}
+
+/* Responsive flex utilities */
+@media (max-width: 768px) {
+  .md\:flex-col {
+    flex-direction: column;
+  }
+
+  .md\:flex-row {
+    flex-direction: row;
+  }
+
+  .md\:flex-wrap {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .sm\:flex-col {
+    flex-direction: column;
+  }
+
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+}
+
+/* ============================================ */
+/* RESPONSIVE CONTAINER */
+/* ============================================ */
+
+.container-fluid {
+  width: 100%;
+  padding-right: 16px;
+  padding-left: 16px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 640px) {
+  .container-fluid {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+/* ============================================ */
+/* RESPONSIVE TEXT */
+/* ============================================ */
+
+.text-responsive-xs {
+  font-size: clamp(10px, 1.5vw, 12px);
+}
+
+.text-responsive-sm {
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+.text-responsive-base {
+  font-size: clamp(14px, 2.5vw, 16px);
+}
+
+.text-responsive-lg {
+  font-size: clamp(16px, 3vw, 20px);
+}
+
+.text-responsive-xl {
+  font-size: clamp(20px, 4vw, 28px);
+}
+
+.text-responsive-2xl {
+  font-size: clamp(24px, 5vw, 36px);
+}
+
+/* ============================================ */
+/* RESPONSIVE VISIBILITY */
+/* ============================================ */
+
+@media (max-width: 768px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .show-on-mobile-only {
+    display: none !important;
+  }
+}
+
+/* ============================================ */
+/* LOGOUT MODAL STYLES */
+/* ============================================ */
+
+.logout-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+.logout-modal-overlay.fade-out {
+  animation: fadeOutOverlay 0.5s ease-in forwards;
+}
+
+.logout-modal-overlay.fade-in {
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOutOverlay {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.logout-modal {
+  background-color: #800000;
+  padding: 40px 60px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: scaleInModal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logout-modal.scale-in {
+  animation: scaleInModal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logout-modal.scale-out {
+  animation: scaleOutModal 0.5s ease-in forwards;
+}
+
+@keyframes scaleInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes scaleOutModal {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+}
+
+.logout-icon-animation {
+  margin-bottom: 20px;
+  animation: pulseIcon 2s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.logout-modal-text {
+  color: #FFD700;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.logout-modal-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.logout-modal-btn {
+  padding: 12px 40px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.logout-modal-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.logout-modal-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.logout-modal-btn.back-btn {
+  background-color: white;
+  color: #800000;
+}
+
+.logout-modal-btn.back-btn:hover:not(:disabled) {
+  background-color: #f3f4f6;
+}
+
+.logout-modal-btn.confirm-btn {
+  background-color: #FFD700;
+  color: #800000;
+}
+
+.logout-modal-btn.confirm-btn:hover:not(:disabled) {
+  background-color: #e6c200;
+}
+
+/* ============================================ */
+/* DARK THEME STYLES */
+/* ============================================ */
+
+/* Dark theme variables - Black and White */
+html.dark-theme {
+  --bg-primary: #000000;
+  --bg-secondary: #1a1a1a;
+  --bg-card: #0d0d0d;
+  --bg-input: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #ffffff;
+  --border-color: #333333;
+  --accent-color: #860108;
+  --accent-hover: #a00109;
+  --shadow-color: rgba(255, 255, 255, 0.1);
+}
+
+/* FORCE WHITE TEXT - Override all scoped styles */
+html.dark-theme * {
+  color-scheme: dark;
+}
+
+/* Dashboard View - Force white text */
+html.dark-theme .dashboard-page,
+html.dark-theme .dashboard-page * {
+  color: #ffffff;
+}
+
+html.dark-theme .welcome-text {
+  color: #ffffff !important;
+}
+
+html.dark-theme .filters-title,
+html.dark-theme .filter-label,
+html.dark-theme .chart-title {
+  color: #ffffff !important;
+}
+
+html.dark-theme .stat-number,
+html.dark-theme .stat-label {
+  color: #ffffff !important;
+}
+
+/* Header - Force white text */
+html.dark-theme .content-header .page-title {
+  color: #ffffff !important;
+}
+
+html.dark-theme .user-name,
+html.dark-theme .user-role {
+  color: #ffffff !important;
+}
+
+/* My Section View - Force white text */
+html.dark-theme .attendance-record-container,
+html.dark-theme .attendance-record-container * {
+  color: #ffffff;
+}
+
+html.dark-theme .attendance-record-container .page-title,
+html.dark-theme .attendance-record-container .section-name {
+  color: #ffffff !important;
+}
+
+html.dark-theme .attendance-record-container .detail-item,
+html.dark-theme .attendance-record-container .detail-icon {
+  color: #ffffff !important;
+}
+
+/* Reports View - Force white text */
+html.dark-theme [class*="report"],
+html.dark-theme [class*="report"] *,
+html.dark-theme [class*="Report"],
+html.dark-theme [class*="Report"] * {
+  color: #ffffff;
+}
+
+html.dark-theme .subtitle-text,
+html.dark-theme [class*="subtitle"] {
+  color: #ffffff !important;
+}
+
+/* Filter and calendar icons */
+html.dark-theme .filter-icon,
+html.dark-theme .calendar-icon {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Placeholder text */
+html.dark-theme ::placeholder {
+  color: #808080 !important;
+}
+
+/* Chart SVG elements */
+html.dark-theme .attendance-chart text {
+  fill: #ffffff !important;
+}
+
+html.dark-theme .attendance-chart line {
+  stroke: #333333 !important;
+}
+
+/* Breakdown card and pie chart */
+html.dark-theme .breakdown-card {
+  background-color: #0d0d0d !important;
+  border-color: #333333 !important;
+}
+
+html.dark-theme .breakdown-title {
+  color: #ffffff !important;
+}
+
+html.dark-theme .legend-label {
+  color: #ffffff !important;
+}
+
+html.dark-theme .rate-label {
+  color: #b0b0b0 !important;
+}
+
+html.dark-theme .rate-value {
+  color: #ffffff !important;
+}
+
+html.dark-theme .rate-subtitle {
+  color: #808080 !important;
+}
+
+/* Pie chart center text in dark mode */
+html.dark-theme .pie-chart text {
+  fill: #ffffff !important;
+}
+
+/* Attendance Detail View - Force white text */
+html.dark-theme [class*="attendance"]:not(.nav-button):not(.sidebar),
+html.dark-theme [class*="attendance"]:not(.nav-button):not(.sidebar) * {
+  color: #ffffff;
+}
+
+/* All page titles and headings - Force white */
+html.dark-theme h1,
+html.dark-theme h2,
+html.dark-theme h3,
+html.dark-theme h4,
+html.dark-theme h5,
+html.dark-theme h6,
+html.dark-theme .page-title,
+html.dark-theme [class*="title"],
+html.dark-theme [class*="Title"] {
+  color: #ffffff !important;
+}
+
+/* All text elements - Force white */
+html.dark-theme p,
+html.dark-theme span,
+html.dark-theme label,
+html.dark-theme div,
+html.dark-theme a:not(.nav-button) {
+  color: #ffffff;
+}
+
+/* Form inputs and selects */
+html.dark-theme input,
+html.dark-theme select,
+html.dark-theme textarea {
+  color: #ffffff !important;
+  background-color: #1a1a1a;
+  border-color: #333333;
+}
+
+html.dark-theme input::placeholder,
+html.dark-theme textarea::placeholder {
+  color: #808080 !important;
+}
+
+/* Icons in dark mode */
+html.dark-theme svg:not(.nav-icon),
+html.dark-theme .detail-icon,
+html.dark-theme .filter-icon,
+html.dark-theme .calendar-icon {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Apply dark theme to main app container */
+html.dark-theme body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.dark-theme .app-container {
+  background-color: #000000;
+}
+
+html.dark-theme .main-content {
+  background-color: #000000;
+}
+
+/* Dark theme for content wrapper */
+html.dark-theme .content-wrapper {
+  background-color: #000000;
+}
+
+/* CONTAINER BACKGROUNDS - Dark Mode */
+
+/* Filters card */
+html.dark-theme .filters-card {
+  background-color: #0d0d0d !important;
+  border-color: #333333 !important;
+  box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Stats and chart cards */
+html.dark-theme .stat-card,
+html.dark-theme .chart-card {
+  background-color: #0d0d0d !important;
+  border-color: #333333 !important;
+}
+
+/* Stat card text - force white on dark */
+html.dark-theme .stat-card .stat-number,
+html.dark-theme .stat-card .stat-label,
+html.dark-theme .stat-card .icon-svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Stat icons background - darker for contrast */
+html.dark-theme .stat-icon {
+  background-color: #1a1a1a !important;
+}
+
+html.dark-theme .stat-icon.total,
+html.dark-theme .stat-icon.present,
+html.dark-theme .stat-icon.absent,
+html.dark-theme .stat-icon.late,
+html.dark-theme .stat-icon.cutting {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+html.dark-theme .stat-icon svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Sections grid (My Section page) */
+html.dark-theme .sections-grid {
+  background-color: #1a1a1a !important;
+  border-color: #333333 !important;
+}
+
+/* Section cards */
+html.dark-theme .section-card {
+  background-color: #0d0d0d !important;
+  border-color: #333333 !important;
+}
+
+/* Settings card */
+html.dark-theme .settings-card,
+html.dark-theme .settings-header {
+  background-color: #0d0d0d !important;
+  border-color: #333333 !important;
+}
+
+/* User profile */
+html.dark-theme .user-profile {
+  background-color: #0d0d0d !important;
+  border-color: #333333 !important;
+}
+
+/* Table and data containers */
+html.dark-theme .table-container,
+html.dark-theme .data-container,
+html.dark-theme [class*="table"],
+html.dark-theme [class*="container"] {
+  background-color: #0d0d0d !important;
+}
+
+/* Modal content */
+html.dark-theme .modal-content {
+  background-color: #0d0d0d !important;
+  color: #ffffff !important;
+}
+
+/* Calendar popup */
+html.dark-theme .custom-calendar {
+  background-color: #0d0d0d !important;
+  border-color: #333333 !important;
+}
+
+html.dark-theme .calendar-header,
+html.dark-theme .month-year,
+html.dark-theme .weekday {
+  color: #ffffff !important;
+}
+
+html.dark-theme .day {
+  color: #ffffff !important;
+}
+
+html.dark-theme .day.other-month {
+  color: #555555 !important;
+}
+
+/* Navigation buttons in calendar */
+html.dark-theme .nav-btn {
+  background-color: #1a1a1a !important;
+  border-color: #333333 !important;
+  color: #ffffff !important;
+}
+
+/* Select dropdowns */
+html.dark-theme .filter-select,
+html.dark-theme select {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+/* Date input */
+html.dark-theme .filter-input {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+/* Sidebar - Keep maroon/gold in dark mode */
+html.dark-theme .sidebar {
+  background-color: #800000 !important;
+}
+
+html.dark-theme .app-title {
+  color: #ffb200 !important;
+}
+
+html.dark-theme .nav-button {
+  color: white !important;
+}
+
+html.dark-theme .nav-button:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark-theme .nav-button.active {
+  background-color: white !important;
+  color: #800000 !important;
+}
+
+html.dark-theme .logout-button {
+  background-color: white !important;
+  color: #800000 !important;
+}
+
+html.dark-theme .logout-button:hover {
+  background-color: rgba(255, 255, 255, 0.493) !important;
+}
+
+/* Success toast - keep green */
+html.dark-theme .success-toast {
+  background-color: #22c55e !important;
+  color: white !important;
+}
+
+/* Exclude certain elements from transition */
+html.dark-theme .nav-button,
+html.dark-theme .logout-button,
+html.dark-theme .sidebar,
+html.dark-theme .app-title {
+  transition: none !important;
+}
+
+/* Modal buttons */
+html.dark-theme .btn-cancel {
+  background-color: #0d0d0d !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+html.dark-theme .btn-cancel:hover {
+  background-color: #1a1a1a !important;
+}
+
+/* Edit button */
+html.dark-theme .edit-btn {
+  background-color: #0d0d0d !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+html.dark-theme .edit-btn:hover {
+  background-color: #860108 !important;
+  color: white !important;
+}
+
+/* Update buttons */
+html.dark-theme .update-btn,
+html.dark-theme .update-password-btn {
+  background-color: #860108 !important;
+  color: white !important;
+}
+
+html.dark-theme .update-btn:hover,
+html.dark-theme .update-password-btn:hover {
+  background-color: #a00109 !important;
+}
+
+/* QR scanner specific */
+html.dark-theme .qr-scanner-card {
+  background-color: #0d0d0d !important;
+  border-color: #ffffff !important;
+}
+
+html.dark-theme .qr-scanner-title {
+  color: #ffffff !important;
+}
+
+html.dark-theme .qr-scanner-subtitle {
+  color: #ffffff !important;
+}
+
+html.dark-theme .scanner-frame {
+  background-color: #1a1a1a !important;
+}
+
+/* Role selector */
+html.dark-theme .role-selector {
+  background-color: #1a1a1a !important;
+  border-color: #ffffff !important;
+}
+
+html.dark-theme .role-selector label {
+  color: #ffffff !important;
+}
+
+html.dark-theme .role-select {
+  background-color: #0d0d0d !important;
+  border-color: #333333 !important;
+  color: #ffffff !important;
+}
+
+/* Record button */
+html.dark-theme .record-btn {
+  background-color: #860108 !important;
+  color: white !important;
+}
+
+/* Stats container (yellow/gold gradient area) - keep it but make text visible */
+html.dark-theme .stats-container {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%) !important;
+}
+
+html.dark-theme .stats-container .current-date,
+html.dark-theme .stats-container .current-full-date {
+  color: #ffffff !important;
+}
+
+/* Transition for smooth theme switching */
+html.dark-theme * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
